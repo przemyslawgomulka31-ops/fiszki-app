@@ -739,7 +739,7 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
 </style>
 <style>
 /* Photo notebook: a compact grid that opens into a swipeable gallery. */
-.notesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.noteThumb{display:block;overflow:hidden;margin:0;padding:0;border:1px solid rgba(255,255,255,.82);border-radius:16px;background:rgba(255,255,255,.86);color:#2b176d;text-align:left;box-shadow:0 7px 15px rgba(55,33,132,.09)}.noteThumb img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#eeeaff}.noteThumb span{display:block;min-height:38px;padding:8px 9px;font-size:12px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.noteImagePreview{margin:10px 0 12px}.noteImagePreview img{display:block;max-width:100%;max-height:260px;margin:auto;border-radius:16px;box-shadow:0 8px 18px rgba(55,33,132,.13)}#noteImageUpload{display:none}.noteGalleryCard{overflow:hidden;border-radius:21px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.86);box-shadow:0 12px 25px rgba(55,33,132,.13)}.noteGalleryCard img{display:block;width:100%;max-height:62vh;min-height:220px;object-fit:contain;background:#f0ecff;touch-action:pan-y}.noteGalleryInfo{padding:13px 15px 15px}.noteGalleryInfo span{display:block;color:#7163a4;font-size:11px;font-weight:700}.noteGalleryInfo h3{margin:3px 0 4px;font-size:19px}.noteGalleryInfo p{margin:0;color:#675b8d;font-size:13px;line-height:1.45;white-space:pre-wrap}.galleryHint{margin:11px 0 0;text-align:center;color:#7163a4;font-size:11px}.noteEmpty{grid-column:1/-1}.noteThumb:active{transform:scale(.98)}
+.notesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.noteThumb{display:block;overflow:hidden;margin:0;padding:0;border:1px solid rgba(255,255,255,.82);border-radius:16px;background:rgba(255,255,255,.86);color:#2b176d;text-align:left;box-shadow:0 7px 15px rgba(55,33,132,.09)}.noteThumb img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#eeeaff}.noteThumb span{display:block;min-height:38px;padding:8px 9px;font-size:12px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.noteImagePreview{margin:10px 0 12px}.noteImagePreview img{display:block;max-width:100%;max-height:260px;margin:auto;border-radius:16px;box-shadow:0 8px 18px rgba(55,33,132,.13)}#noteImageUpload{display:none}.noteGalleryCard{overflow:hidden;border-radius:21px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.86);box-shadow:0 12px 25px rgba(55,33,132,.13)}.noteGalleryCard img{display:block;width:100%;max-height:62vh;min-height:220px;object-fit:contain;background:#f0ecff;touch-action:pan-y;cursor:zoom-in}.noteGalleryInfo{padding:13px 15px 15px}.noteGalleryInfo span{display:block;color:#7163a4;font-size:11px;font-weight:700}.noteGalleryInfo h3{margin:3px 0 4px;font-size:19px}.noteGalleryInfo p{margin:0;color:#675b8d;font-size:13px;line-height:1.45;white-space:pre-wrap}.galleryHint{margin:11px 0 0;text-align:center;color:#7163a4;font-size:11px}.noteEmpty{grid-column:1/-1}.noteThumb:active{transform:scale(.98)}.noteActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.noteActions button{min-height:42px;margin:0;font-size:12px}.noteFolderRow{position:relative;margin-bottom:10px}.noteFolderRow .flashFolderCard{margin-bottom:0;padding-right:94px}.noteFolderTools{position:absolute;top:50%;right:10px;display:flex;gap:5px;transform:translateY(-50%)}.noteFolderTools button{width:35px;height:35px;margin:0;padding:8px;border-radius:11px;box-shadow:none}.noteFolderTools svg{width:18px;height:18px}.noteFolderEdit{background:#f3efff;border:1px solid #ddd3ff;color:#6544cf}.noteFolderDelete{background:#fff1f4;border:1px solid #f6d4de;color:#cf4e65}.noteFullscreen{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(17,10,47,.94)}.noteFullscreen.show{display:flex}.noteFullscreen img{display:block;max-width:100%;max-height:100%;object-fit:contain}.noteFullscreen button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:42px;height:42px;margin:0;border-radius:50%;background:rgba(255,255,255,.92);color:#352180;font-size:24px;line-height:1}.noteFullscreenHint{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;margin:0;color:rgba(255,255,255,.78);font-size:12px;text-align:center}
 </style>
 </head>
 <body>
@@ -926,9 +926,10 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
 
   <div id="noteGallery" class="view">
     <div class="noteGalleryCard" id="noteGalleryCard">
-      <img id="noteGalleryImage" alt="Note photo" />
+      <img id="noteGalleryImage" alt="Note photo" onclick="openNoteFullscreen()" />
       <div class="noteGalleryInfo"><span id="noteGalleryCounter"></span><h3 id="noteGalleryTitle"></h3><p id="noteGalleryCaption"></p></div>
     </div>
+    <div class="noteActions"><button class="secondary" onclick="editCurrentNote()">Edit note</button><button class="secondary deleteAction" onclick="deleteCurrentNote()">Delete note</button></div>
     <p class="galleryHint">Swipe left or right to browse this notebook.</p>
   </div>
 
@@ -1022,6 +1023,12 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
     <div style="text-align:center;font-size:11px;opacity:.5;margin-top:30px;padding-bottom:20px;">Photos by Unsplash</div>
   </div>
 </div><!-- /.app -->
+
+<div id="noteFullscreen" class="noteFullscreen" onclick="closeNoteFullscreen()" aria-hidden="true">
+  <img id="noteFullscreenImage" alt="Enlarged note" />
+  <button type="button" onclick="closeNoteFullscreen()" aria-label="Close full screen">×</button>
+  <p class="noteFullscreenHint">Tap anywhere to close</p>
+</div>
 
 <!-- ===== MODALS ===== -->
 <div id="modal" class="modal-backdrop">
@@ -3244,6 +3251,9 @@ let activeNoteFolderId = null;
 let selectedNoteImage = null;
 let noteGalleryCards = [];
 let noteGalleryIndex = 0;
+let editingNoteId = null;
+let editingNoteOriginal = null;
+let editingNoteFolderId = null;
 
 const noteFolderIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5C3 6.7 3.7 6 4.5 6H10L12 8H19.5C20.3 8 21 8.7 21 9.5V18.5C21 19.3 20.3 20 19.5 20H4.5C3.7 20 3 19.3 3 18.5V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 
@@ -3276,7 +3286,7 @@ function renderNoteFolders() {
     list.innerHTML = noteFolders.length ? noteFolders.map(folder => {
       const count = notes.filter(note => note.folderId === folder.id).length;
       const label = count === 1 ? "1 photo note" : `${count} photo notes`;
-      return `<button class="flashFolderCard" onclick="openNotesFolder(${folder.id})"><span class="folderGlyph">${noteFolderIcon}</span><span><b>${escapeHtml(folder.name)}</b><small>${label}</small></span><span class="folderChevron">›</span></button>`;
+      return `<div class="noteFolderRow"><button class="flashFolderCard" onclick="openNotesFolder(${folder.id})"><span class="folderGlyph">${noteFolderIcon}</span><span><b>${escapeHtml(folder.name)}</b><small>${label}</small></span><span class="folderChevron">›</span></button><span class="noteFolderTools"><button class="noteFolderEdit" onclick="event.stopPropagation();openNoteFolderPopup(${folder.id})" aria-label="Edit ${escapeHtml(folder.name)}"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5V20H7.5L18.4 9.1L14.9 5.6L4 16.5ZM13.9 6.6L17.4 10.1M15.8 4.7L17.3 3.2C18.1 2.4 19.4 2.4 20.2 3.2L20.8 3.8C21.6 4.6 21.6 5.9 20.8 6.7L19.3 8.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="noteFolderDelete" onclick="event.stopPropagation();deleteNoteFolder(${folder.id})" aria-label="Delete ${escapeHtml(folder.name)}"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7H20M9 7V4H15V7M7 7L8 20H16L17 7M10 11V17M14 11V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>`;
     }).join("") : `<div class="folderEmpty">Create your first notebook, then save photos of pages, handouts or ideas in it.</div>`;
   };
 }
@@ -3311,6 +3321,8 @@ function goToAddNote() {
     return;
   }
   selectedNoteImage = null;
+  editingNoteId = null;
+  editingNoteOriginal = null;
   document.getElementById("noteTitleInput").value = "";
   document.getElementById("noteCaptionInput").value = "";
   document.getElementById("noteImageUpload").value = "";
@@ -3333,18 +3345,56 @@ document.getElementById("noteImageUpload").addEventListener("change", async even
 
 function saveNote() {
   if (!activeNoteFolderId) { showPopup("Choose a notebook first."); return; }
-  if (!selectedNoteImage) { showPopup("Choose a photo for this note."); return; }
+  const image = selectedNoteImage || (editingNoteOriginal && editingNoteOriginal.image);
+  if (!image) { showPopup("Choose a photo for this note."); return; }
   const title = document.getElementById("noteTitleInput").value.trim();
   const caption = document.getElementById("noteCaptionInput").value.trim();
   const transaction = db.transaction("notes", "readwrite");
-  transaction.objectStore("notes").add({ folderId: activeNoteFolderId, title, caption, image: selectedNoteImage, createdAt: Date.now() });
+  const store = transaction.objectStore("notes");
+  if (editingNoteId) store.put({ id: editingNoteId, folderId: activeNoteFolderId, title, caption, image, createdAt: editingNoteOriginal.createdAt || Date.now() });
+  else store.add({ folderId: activeNoteFolderId, title, caption, image, createdAt: Date.now() });
   transaction.oncomplete = () => {
     selectedNoteImage = null;
+    editingNoteId = null;
+    editingNoteOriginal = null;
     setView("notesList", false);
     renderNotesList();
     renderNoteFolders();
   };
   transaction.onerror = () => showPopup("Could not save this note. Try a smaller photo.");
+}
+
+function editCurrentNote() {
+  const note = noteGalleryCards[noteGalleryIndex];
+  if (!note) return;
+  editingNoteId = note.id;
+  editingNoteOriginal = note;
+  selectedNoteImage = null;
+  document.getElementById("noteTitleInput").value = note.title || "";
+  document.getElementById("noteCaptionInput").value = note.caption || "";
+  document.getElementById("noteImageUpload").value = "";
+  document.getElementById("noteImagePreview").innerHTML = `<img src="${note.image}" alt="Current note photo">`;
+  setView("addNote");
+}
+
+function deleteCurrentNote() {
+  const note = noteGalleryCards[noteGalleryIndex];
+  if (!note) return;
+  showConfirm("Delete this photo note? This cannot be undone.", () => {
+    const transaction = db.transaction("notes", "readwrite");
+    transaction.objectStore("notes").delete(note.id);
+    transaction.oncomplete = () => {
+      noteGalleryCards.splice(noteGalleryIndex, 1);
+      renderNotesList();
+      renderNoteFolders();
+      if (!noteGalleryCards.length) {
+        setView("notesList", false);
+        return;
+      }
+      if (noteGalleryIndex >= noteGalleryCards.length) noteGalleryIndex = noteGalleryCards.length - 1;
+      renderNoteGallery();
+    };
+  });
 }
 
 function openNoteGallery(noteId) {
@@ -3368,6 +3418,22 @@ function renderNoteGallery() {
   document.getElementById("noteGalleryCaption").textContent = note.caption || "";
 }
 
+function openNoteFullscreen() {
+  const note = noteGalleryCards[noteGalleryIndex];
+  if (!note) return;
+  const fullscreen = document.getElementById("noteFullscreen");
+  document.getElementById("noteFullscreenImage").src = note.image;
+  document.getElementById("noteFullscreenImage").alt = note.title || "Photo note";
+  fullscreen.classList.add("show");
+  fullscreen.setAttribute("aria-hidden", "false");
+}
+
+function closeNoteFullscreen() {
+  const fullscreen = document.getElementById("noteFullscreen");
+  fullscreen.classList.remove("show");
+  fullscreen.setAttribute("aria-hidden", "true");
+}
+
 function moveNoteGallery(direction) {
   if (noteGalleryCards.length < 2) return;
   noteGalleryIndex = (noteGalleryIndex + direction + noteGalleryCards.length) % noteGalleryCards.length;
@@ -3383,23 +3449,59 @@ noteGalleryCard.addEventListener("touchend", event => {
   moveNoteGallery(distance < 0 ? 1 : -1);
 }, { passive: true });
 
-function openNoteFolderPopup() {
-  document.getElementById("noteFolderNameInput").value = "";
+function openNoteFolderPopup(folderId = null) {
+  editingNoteFolderId = folderId;
+  const folder = noteFolders.find(item => item.id === folderId);
+  document.querySelector("#noteFolderPopup h3").textContent = folder ? "Edit notebook" : "New notebook";
+  document.querySelector("#noteFolderPopup .primary").textContent = folder ? "Save changes" : "Create folder";
+  document.getElementById("noteFolderNameInput").value = folder ? folder.name : "";
   document.getElementById("noteFolderPopup").classList.add("show");
   setTimeout(() => document.getElementById("noteFolderNameInput").focus(), 50);
 }
 
-function closeNoteFolderPopup() { document.getElementById("noteFolderPopup").classList.remove("show"); }
+function closeNoteFolderPopup() {
+  editingNoteFolderId = null;
+  document.getElementById("noteFolderPopup").classList.remove("show");
+}
 
 function saveNoteFolder() {
   const name = document.getElementById("noteFolderNameInput").value.trim();
   if (!name) { showPopup("Enter a notebook name."); return; }
+  const folderId = editingNoteFolderId;
   const transaction = db.transaction("noteFolders", "readwrite");
-  transaction.objectStore("noteFolders").add({ name, createdAt: Date.now() });
+  const store = transaction.objectStore("noteFolders");
+  if (folderId) {
+    const existing = noteFolders.find(item => item.id === folderId) || { id: folderId, createdAt: Date.now() };
+    store.put({ ...existing, name });
+  } else store.add({ name, createdAt: Date.now() });
   transaction.oncomplete = () => {
     closeNoteFolderPopup();
     loadNoteFolders(renderNoteFolders);
   };
+}
+
+function deleteNoteFolder(id) {
+  const folder = noteFolders.find(item => item.id === id);
+  if (!folder) return;
+  showConfirm(`Delete “${folder.name}” and all of its photo notes? This cannot be undone.`, () => {
+    const transaction = db.transaction(["noteFolders", "notes"], "readwrite");
+    const noteStore = transaction.objectStore("notes");
+    const cursorRequest = noteStore.openCursor();
+    cursorRequest.onsuccess = event => {
+      const cursor = event.target.result;
+      if (!cursor) return;
+      if (cursor.value.folderId === id) cursor.delete();
+      cursor.continue();
+    };
+    transaction.objectStore("noteFolders").delete(id);
+    transaction.oncomplete = () => {
+      if (activeNoteFolderId === id) activeNoteFolderId = null;
+      loadNoteFolders(() => {
+        renderNoteFolders();
+        setView("notesFolders", false);
+      });
+    };
+  });
 }
 
 function downloadNotesBackup(data) {
