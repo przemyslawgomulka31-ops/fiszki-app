@@ -737,6 +737,10 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
 /* Shared folder icon sizing for flashcards and questions. */
 .folderGlyph svg{width:21px;height:21px}
 </style>
+<style>
+/* Photo notebook: a compact grid that opens into a swipeable gallery. */
+.notesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.noteThumb{display:block;overflow:hidden;margin:0;padding:0;border:1px solid rgba(255,255,255,.82);border-radius:16px;background:rgba(255,255,255,.86);color:#2b176d;text-align:left;box-shadow:0 7px 15px rgba(55,33,132,.09)}.noteThumb img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#eeeaff}.noteThumb span{display:block;min-height:38px;padding:8px 9px;font-size:12px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.noteImagePreview{margin:10px 0 12px}.noteImagePreview img{display:block;max-width:100%;max-height:260px;margin:auto;border-radius:16px;box-shadow:0 8px 18px rgba(55,33,132,.13)}#noteImageUpload{display:none}.noteGalleryCard{overflow:hidden;border-radius:21px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.86);box-shadow:0 12px 25px rgba(55,33,132,.13)}.noteGalleryCard img{display:block;width:100%;max-height:62vh;min-height:220px;object-fit:contain;background:#f0ecff;touch-action:pan-y}.noteGalleryInfo{padding:13px 15px 15px}.noteGalleryInfo span{display:block;color:#7163a4;font-size:11px;font-weight:700}.noteGalleryInfo h3{margin:3px 0 4px;font-size:19px}.noteGalleryInfo p{margin:0;color:#675b8d;font-size:13px;line-height:1.45;white-space:pre-wrap}.galleryHint{margin:11px 0 0;text-align:center;color:#7163a4;font-size:11px}.noteEmpty{grid-column:1/-1}.noteThumb:active{transform:scale(.98)}
+</style>
 </head>
 <body>
 
@@ -783,6 +787,10 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
       <div class="bigTile" onclick="openGrammar()">
         <svg viewBox="0 0 24 24" fill="none" class="tileIcon"><path d="M4 6H10V18H4Z" stroke="#2d1f80" stroke-width="2"/><path d="M14 6H20V18H14Z" stroke="#2d1f80" stroke-width="2"/><path d="M10 6C10 6 12 7 14 6" stroke="#2d1f80" stroke-width="2"/></svg>
         <span>GRAMMAR</span>
+      </div>
+      <div class="bigTile" onclick="openNotesFolders()">
+        <svg viewBox="0 0 24 24" fill="none" class="tileIcon"><path d="M5 4H15L19 8V20H5V4Z" stroke="#2d1f80" stroke-width="2" stroke-linejoin="round"/><path d="M15 4V8H19M8 12H16M8 16H14" stroke="#2d1f80" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>NOTES</span>
       </div>
     </div>
     <button class="homeSettings" onclick="openSettings()">⚙ Settings, import & export</button>
@@ -881,6 +889,49 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
     <button class="primary" onclick="openGrammarFolderPopup()">＋ New folder</button>
   </div>
 
+  <!-- NOTES: photo-based notebook organised in folders. -->
+  <div id="notesFolders" class="view">
+    <div class="viewHeading">
+      <div>
+        <p class="eyebrow">NOTES</p>
+        <h3>Your notebooks</h3>
+        <p class="viewHint">Save photos of notes, pages and ideas without retyping them.</p>
+      </div>
+    </div>
+    <div id="notesFoldersList"></div>
+    <button class="primary" onclick="openNoteFolderPopup()">＋ New folder</button>
+  </div>
+
+  <div id="notesList" class="view">
+    <div class="viewHeading compact">
+      <div>
+        <p class="eyebrow">NOTES</p>
+        <h3 id="notesListTitle">Notebook</h3>
+        <p class="viewHint" id="notesListMeta"></p>
+      </div>
+    </div>
+    <div id="notesGrid" class="notesGrid"></div>
+    <button class="primary" onclick="goToAddNote()">＋ Add photo note</button>
+  </div>
+
+  <div id="addNote" class="view">
+    <h3>Add photo note</h3>
+    <input id="noteTitleInput" placeholder="Title (optional)" />
+    <textarea id="noteCaptionInput" class="flashcardField" placeholder="Short description (optional)" rows="2"></textarea>
+    <input type="file" id="noteImageUpload" accept="image/*" />
+    <label for="noteImageUpload" class="uploadBtn">📷 Choose photo</label>
+    <div id="noteImagePreview" class="noteImagePreview"></div>
+    <button class="primary" onclick="saveNote()">Save note</button>
+  </div>
+
+  <div id="noteGallery" class="view">
+    <div class="noteGalleryCard" id="noteGalleryCard">
+      <img id="noteGalleryImage" alt="Note photo" />
+      <div class="noteGalleryInfo"><span id="noteGalleryCounter"></span><h3 id="noteGalleryTitle"></h3><p id="noteGalleryCaption"></p></div>
+    </div>
+    <p class="galleryHint">Swipe left or right to browse this notebook.</p>
+  </div>
+
   <div id="grammarList" class="view">
     <h3>Grammar</h3>
     <div id="grammarItems"></div>
@@ -946,6 +997,7 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
     <div class="settingsCard"><b>Flashcards</b><span>Folders, cards, media and SRS progress</span><div><button class="secondary" onclick="exportBackup()">Export</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import</button></div></div>
     <div class="settingsCard"><b>Questions</b><span>Question folders and answers</span><div><button class="secondary" onclick="exportQuestions()">Export</button><button class="secondary" onclick="document.getElementById('importQuestions').click()">Import</button></div></div>
     <div class="settingsCard"><b>Grammar</b><span>Grammar topics and exercises</span><div><button class="secondary" onclick="exportGrammar()">Export</button><button class="secondary" onclick="document.getElementById('importGrammar').click()">Import</button></div></div>
+    <div class="settingsCard"><b>Notes</b><span>Notebook folders, titles, descriptions and photo notes</span><div><button class="secondary" onclick="exportNotes()">Export</button><button class="secondary" onclick="document.getElementById('importNotes').click()">Import</button></div></div>
   </div>
 
   <!-- ADD FLASHCARD -->
@@ -1024,6 +1076,17 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
   </div>
 </div>
 
+<div id="noteFolderPopup" class="modal-backdrop">
+  <div class="modal">
+    <h3>New notebook</h3>
+    <input id="noteFolderNameInput" placeholder="e.g. English class" />
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="secondary" onclick="closeNoteFolderPopup()">Cancel</button>
+      <button class="primary" onclick="saveNoteFolder()">Create folder</button>
+    </div>
+  </div>
+</div>
+
 <div id="confirmPopup" class="modal-backdrop">
   <div class="modal">
     <h3 id="confirmText">Are you sure?</h3>
@@ -1038,6 +1101,7 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
 <input type="file" id="importFile" accept=".json" style="display:none" />
 <input type="file" id="importQuestions" accept=".json" style="display:none" />
 <input type="file" id="importGrammar" accept=".json" style="display:none" />
+<input type="file" id="importNotes" accept=".json" style="display:none" />
 
 <script>
 /* ======================================================
@@ -1085,7 +1149,7 @@ let editingIndex = null;
 /* ======================================================
    INDEXEDDB INIT
 ====================================================== */
-const dbRequest = indexedDB.open("FlashcardsDB", 7);
+const dbRequest = indexedDB.open("FlashcardsDB", 8);
 
 dbRequest.onupgradeneeded = function(event) {
   db = event.target.result;
@@ -1107,6 +1171,12 @@ dbRequest.onupgradeneeded = function(event) {
   }
   if (!db.objectStoreNames.contains("grammarFolders")) {
     db.createObjectStore("grammarFolders", { keyPath: "id", autoIncrement: true });
+  }
+  if (!db.objectStoreNames.contains("noteFolders")) {
+    db.createObjectStore("noteFolders", { keyPath: "id", autoIncrement: true });
+  }
+  if (!db.objectStoreNames.contains("notes")) {
+    db.createObjectStore("notes", { keyPath: "id", autoIncrement: true });
   }
 };
 
@@ -1144,6 +1214,7 @@ const viewLevels = {
   homeStudy: 1,
   flashcardFolders: 1,
   grammarFolders: 1,
+  notesFolders: 1,
   questions: 1,
   grammarStudy: 1,
   list: 2,
@@ -1153,7 +1224,10 @@ const viewLevels = {
   questionCards: 2,
   addQuestion: 2,
   grammarList: 2,
-  addGrammar: 2
+  addGrammar: 2,
+  notesList: 2,
+  addNote: 3,
+  noteGallery: 3
 };
 
 /* ======================================================
@@ -1273,7 +1347,7 @@ function setView(view, saveHistory = true) {
     btnSrs.style.display = "none";
   }
 
-  if (["flashcardFolders", "questions", "grammarFolders", "settings"].includes(view)) {
+  if (["flashcardFolders", "questions", "grammarFolders", "notesFolders", "settings"].includes(view)) {
     btnBack.style.display = "none";
     top.classList.add("homeOnly");
   }
@@ -1322,8 +1396,27 @@ function setView(view, saveHistory = true) {
     };
   }
 
+  // --- PHOTO NOTES ---
+  if (["notesList", "addNote", "noteGallery"].includes(view)) {
+    top.style.display = "flex";
+    btnHome.style.display = "flex";
+    btnBack.style.display = "flex";
+    btnList.style.display = "flex";
+    btnAdd.style.display = "flex";
+    btnHome.onclick = goHome;
+    btnBack.onclick = goBack;
+    btnList.onclick = openNotesFolders;
+    btnAdd.onclick = goToAddNote;
+  }
+
+  if (view === "notesFolders") {
+    top.style.display = "flex";
+    btnHome.style.display = "flex";
+    btnHome.onclick = goHome;
+  }
+
   // Root folder views always expose only the compact Home action.
-  if (["flashcardFolders", "questions", "grammarFolders", "settings"].includes(view)) {
+  if (["flashcardFolders", "questions", "grammarFolders", "notesFolders", "settings"].includes(view)) {
     btnBack.style.display = "none";
     top.classList.add("homeOnly");
   }
@@ -3139,6 +3232,254 @@ function editQuestion(id) {
     setView("addQuestion");
   };
 }
+</script>
+<script>
+/* ======================================================
+   PHOTO NOTES
+   A notebook is a folder containing image-based notes. Images stay local
+   in IndexedDB so the page works without an internet connection.
+====================================================== */
+let noteFolders = [];
+let activeNoteFolderId = null;
+let selectedNoteImage = null;
+let noteGalleryCards = [];
+let noteGalleryIndex = 0;
+
+const noteFolderIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.5C3 6.7 3.7 6 4.5 6H10L12 8H19.5C20.3 8 21 8.7 21 9.5V18.5C21 19.3 20.3 20 19.5 20H4.5C3.7 20 3 19.3 3 18.5V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+
+function loadNoteFolders(callback) {
+  if (!db) return;
+  const request = db.transaction("noteFolders", "readonly").objectStore("noteFolders").getAll();
+  request.onsuccess = () => {
+    noteFolders = (request.result || []).sort((a, b) => a.id - b.id);
+    if (callback) callback();
+  };
+}
+
+function openNotesFolders() {
+  activeNoteFolderId = null;
+  loadNoteFolders(() => {
+    setView("notesFolders");
+    renderNoteFolders();
+  });
+}
+
+function renderNoteFolders() {
+  const list = document.getElementById("notesFoldersList");
+  if (!list || !db) return;
+  const tx = db.transaction(["noteFolders", "notes"], "readonly");
+  const folderRequest = tx.objectStore("noteFolders").getAll();
+  const notesRequest = tx.objectStore("notes").getAll();
+  tx.oncomplete = () => {
+    noteFolders = (folderRequest.result || []).sort((a, b) => a.id - b.id);
+    const notes = notesRequest.result || [];
+    list.innerHTML = noteFolders.length ? noteFolders.map(folder => {
+      const count = notes.filter(note => note.folderId === folder.id).length;
+      const label = count === 1 ? "1 photo note" : `${count} photo notes`;
+      return `<button class="flashFolderCard" onclick="openNotesFolder(${folder.id})"><span class="folderGlyph">${noteFolderIcon}</span><span><b>${escapeHtml(folder.name)}</b><small>${label}</small></span><span class="folderChevron">›</span></button>`;
+    }).join("") : `<div class="folderEmpty">Create your first notebook, then save photos of pages, handouts or ideas in it.</div>`;
+  };
+}
+
+function openNotesFolder(id) {
+  activeNoteFolderId = id;
+  if (!noteFolders.length) loadNoteFolders(() => openNotesFolder(id));
+  else {
+    setView("notesList");
+    renderNotesList();
+  }
+}
+
+function renderNotesList() {
+  const grid = document.getElementById("notesGrid");
+  const title = document.getElementById("notesListTitle");
+  const meta = document.getElementById("notesListMeta");
+  const folder = noteFolders.find(item => item.id === activeNoteFolderId);
+  title.textContent = folder ? folder.name : "Notebook";
+  if (!grid || !db || !activeNoteFolderId) return;
+  const request = db.transaction("notes", "readonly").objectStore("notes").getAll();
+  request.onsuccess = () => {
+    const notes = (request.result || []).filter(note => note.folderId === activeNoteFolderId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    meta.textContent = notes.length ? `${notes.length} ${notes.length === 1 ? "photo note" : "photo notes"}` : "Add photos instead of rewriting notes.";
+    grid.innerHTML = notes.length ? notes.map(note => `<button class="noteThumb" onclick="openNoteGallery(${note.id})"><img src="${note.image}" alt="${escapeHtml(note.title || "Photo note")}"><span>${escapeHtml(note.title || "Photo note")}</span></button>`).join("") : `<div class="folderEmpty noteEmpty">No notes here yet. Add a photo of a page, a slide or a handwritten note.</div>`;
+  };
+}
+
+function goToAddNote() {
+  if (!activeNoteFolderId) {
+    showPopup("Open a notebook before adding a photo note.");
+    return;
+  }
+  selectedNoteImage = null;
+  document.getElementById("noteTitleInput").value = "";
+  document.getElementById("noteCaptionInput").value = "";
+  document.getElementById("noteImageUpload").value = "";
+  document.getElementById("noteImagePreview").innerHTML = "";
+  setView("addNote");
+}
+
+document.getElementById("noteImageUpload").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    selectedNoteImage = await compressImage(file);
+    document.getElementById("noteImagePreview").innerHTML = `<img src="${selectedNoteImage}" alt="Selected note">`;
+  } catch (error) {
+    console.error("Note image error:", error);
+    selectedNoteImage = null;
+    showPopup("This photo could not be added.");
+  }
+});
+
+function saveNote() {
+  if (!activeNoteFolderId) { showPopup("Choose a notebook first."); return; }
+  if (!selectedNoteImage) { showPopup("Choose a photo for this note."); return; }
+  const title = document.getElementById("noteTitleInput").value.trim();
+  const caption = document.getElementById("noteCaptionInput").value.trim();
+  const transaction = db.transaction("notes", "readwrite");
+  transaction.objectStore("notes").add({ folderId: activeNoteFolderId, title, caption, image: selectedNoteImage, createdAt: Date.now() });
+  transaction.oncomplete = () => {
+    selectedNoteImage = null;
+    setView("notesList", false);
+    renderNotesList();
+    renderNoteFolders();
+  };
+  transaction.onerror = () => showPopup("Could not save this note. Try a smaller photo.");
+}
+
+function openNoteGallery(noteId) {
+  const request = db.transaction("notes", "readonly").objectStore("notes").getAll();
+  request.onsuccess = () => {
+    noteGalleryCards = (request.result || []).filter(note => note.folderId === activeNoteFolderId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    noteGalleryIndex = noteGalleryCards.findIndex(note => note.id === noteId);
+    if (noteGalleryIndex < 0) return;
+    setView("noteGallery");
+    renderNoteGallery();
+  };
+}
+
+function renderNoteGallery() {
+  const note = noteGalleryCards[noteGalleryIndex];
+  if (!note) return;
+  document.getElementById("noteGalleryImage").src = note.image;
+  document.getElementById("noteGalleryImage").alt = note.title || "Photo note";
+  document.getElementById("noteGalleryCounter").textContent = `${noteGalleryIndex + 1} / ${noteGalleryCards.length}`;
+  document.getElementById("noteGalleryTitle").textContent = note.title || "Photo note";
+  document.getElementById("noteGalleryCaption").textContent = note.caption || "";
+}
+
+function moveNoteGallery(direction) {
+  if (noteGalleryCards.length < 2) return;
+  noteGalleryIndex = (noteGalleryIndex + direction + noteGalleryCards.length) % noteGalleryCards.length;
+  renderNoteGallery();
+}
+
+let noteGalleryTouchStart = 0;
+const noteGalleryCard = document.getElementById("noteGalleryCard");
+noteGalleryCard.addEventListener("touchstart", event => { noteGalleryTouchStart = event.changedTouches[0].clientX; }, { passive: true });
+noteGalleryCard.addEventListener("touchend", event => {
+  const distance = event.changedTouches[0].clientX - noteGalleryTouchStart;
+  if (Math.abs(distance) < 45) return;
+  moveNoteGallery(distance < 0 ? 1 : -1);
+}, { passive: true });
+
+function openNoteFolderPopup() {
+  document.getElementById("noteFolderNameInput").value = "";
+  document.getElementById("noteFolderPopup").classList.add("show");
+  setTimeout(() => document.getElementById("noteFolderNameInput").focus(), 50);
+}
+
+function closeNoteFolderPopup() { document.getElementById("noteFolderPopup").classList.remove("show"); }
+
+function saveNoteFolder() {
+  const name = document.getElementById("noteFolderNameInput").value.trim();
+  if (!name) { showPopup("Enter a notebook name."); return; }
+  const transaction = db.transaction("noteFolders", "readwrite");
+  transaction.objectStore("noteFolders").add({ name, createdAt: Date.now() });
+  transaction.oncomplete = () => {
+    closeNoteFolderPopup();
+    loadNoteFolders(renderNoteFolders);
+  };
+}
+
+function downloadNotesBackup(data) {
+  const blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `fishki-notes-${new Date().toISOString().slice(0, 10)}.json`;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function exportNotes() {
+  if (!db) return;
+  const transaction = db.transaction(["noteFolders", "notes"], "readonly");
+  const foldersRequest = transaction.objectStore("noteFolders").getAll();
+  const notesRequest = transaction.objectStore("notes").getAll();
+  transaction.oncomplete = () => downloadNotesBackup({
+    type: "fishki-notes",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    folders: foldersRequest.result || [],
+    notes: notesRequest.result || []
+  });
+}
+
+function importNotes(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = event => {
+    let data;
+    try { data = JSON.parse(event.target.result); } catch { showPopup("This is not a valid Notes backup."); return; }
+    if (!Array.isArray(data.folders) || !Array.isArray(data.notes)) {
+      showPopup("Choose a Notes backup exported from Fishki.");
+      return;
+    }
+    const importedNotes = data.notes.filter(note => note && typeof note.image === "string" && note.image.startsWith("data:image/"));
+    const importedFolders = data.folders.length ? data.folders : [{ id: "imported-notes", name: "Imported notes" }];
+    const transaction = db.transaction(["noteFolders", "notes"], "readwrite");
+    const folderStore = transaction.objectStore("noteFolders");
+    const noteStore = transaction.objectStore("notes");
+    const idMap = {};
+    let pendingFolders = importedFolders.length;
+
+    const addNotes = () => {
+      const fallbackFolderId = idMap[String(importedFolders[0].id)];
+      importedNotes.forEach(note => noteStore.add({
+        folderId: idMap[String(note.folderId)] || fallbackFolderId,
+        title: typeof note.title === "string" ? note.title : "",
+        caption: typeof note.caption === "string" ? note.caption : "",
+        image: note.image,
+        createdAt: Number(note.createdAt) || Date.now()
+      }));
+    };
+
+    importedFolders.forEach(folder => {
+      const request = folderStore.add({
+        name: (typeof folder.name === "string" && folder.name.trim()) || "Imported notebook",
+        createdAt: Number(folder.createdAt) || Date.now()
+      });
+      request.onsuccess = () => {
+        idMap[String(folder.id)] = request.result;
+        pendingFolders -= 1;
+        if (pendingFolders === 0) addNotes();
+      };
+    });
+
+    transaction.oncomplete = () => loadNoteFolders(() => {
+      renderNoteFolders();
+      showPopup(`Imported ${importedNotes.length} ${importedNotes.length === 1 ? "photo note" : "photo notes"}.`);
+    });
+    transaction.onerror = () => showPopup("Could not import Notes. Try a smaller backup.");
+  };
+  reader.readAsText(file);
+}
+
+document.getElementById("importNotes").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (file) importNotes(file);
+  event.target.value = "";
+});
 </script>
 </body>
 </html>
