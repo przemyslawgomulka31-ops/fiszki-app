@@ -741,6 +741,11 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
 /* Photo notebook: a compact grid that opens into a swipeable gallery. */
 .notesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.noteThumb{display:block;overflow:hidden;margin:0;padding:0;border:1px solid rgba(255,255,255,.82);border-radius:16px;background:rgba(255,255,255,.86);color:#2b176d;text-align:left;box-shadow:0 7px 15px rgba(55,33,132,.09)}.noteThumb img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#eeeaff}.noteThumb span{display:block;min-height:38px;padding:8px 9px;font-size:12px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.noteImagePreview{margin:10px 0 12px}.noteImagePreview img{display:block;max-width:100%;max-height:260px;margin:auto;border-radius:16px;box-shadow:0 8px 18px rgba(55,33,132,.13)}#noteImageUpload{display:none}.noteGalleryCard{overflow:hidden;border-radius:21px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.86);box-shadow:0 12px 25px rgba(55,33,132,.13)}.noteGalleryCard img{display:block;width:100%;max-height:62vh;min-height:220px;object-fit:contain;background:#f0ecff;touch-action:pan-y;cursor:zoom-in}.noteGalleryInfo{padding:13px 15px 15px}.noteGalleryInfo span{display:block;color:#7163a4;font-size:11px;font-weight:700}.noteGalleryInfo h3{margin:3px 0 4px;font-size:19px}.noteGalleryInfo p{margin:0;color:#675b8d;font-size:13px;line-height:1.45;white-space:pre-wrap}.galleryHint{margin:11px 0 0;text-align:center;color:#7163a4;font-size:11px}.noteEmpty{grid-column:1/-1}.noteThumb:active{transform:scale(.98)}.noteActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.noteActions button{min-height:42px;margin:0;font-size:12px}.noteFolderRow{position:relative;margin-bottom:10px}.noteFolderRow .flashFolderCard{margin-bottom:0;padding-right:94px}.noteFolderTools{position:absolute;top:50%;right:10px;display:flex;gap:5px;transform:translateY(-50%)}.noteFolderTools button{width:35px;height:35px;margin:0;padding:8px;border-radius:11px;box-shadow:none}.noteFolderTools svg{width:18px;height:18px}.noteFolderEdit{background:#f3efff;border:1px solid #ddd3ff;color:#6544cf}.noteFolderDelete{background:#fff1f4;border:1px solid #f6d4de;color:#cf4e65}.noteFullscreen{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(17,10,47,.94)}.noteFullscreen.show{display:flex}.noteFullscreen img{display:block;max-width:100%;max-height:100%;object-fit:contain}.noteFullscreen button{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:42px;height:42px;margin:0;border-radius:50%;background:rgba(255,255,255,.92);color:#352180;font-size:24px;line-height:1}.noteFullscreenHint{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;margin:0;color:rgba(255,255,255,.78);font-size:12px;text-align:center}
 </style>
+<style>
+/* Description practice: turn a visual into a short English description. */
+.successToast{position:fixed;z-index:11000;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 40px);padding:10px 14px;border-radius:999px;background:#1f9a63;color:#fff;box-shadow:0 12px 28px rgba(18,93,60,.28);font-size:13px;font-weight:750;opacity:0;pointer-events:none;transform:translate(-50%,12px) scale(.96);transition:opacity .14s ease,transform .14s ease}.successToast.show{opacity:1;transform:translate(-50%,0) scale(1)}.successMark{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.22);font-size:13px}.noteFullscreen{z-index:10500;padding:0}.noteFullscreen img{width:100vw;height:100dvh;max-width:none;max-height:none;object-fit:contain}.noteFullscreen button{z-index:1}
+.descriptionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.descriptionTile{overflow:hidden;margin:0;padding:0;border:1px solid rgba(255,255,255,.82);border-radius:16px;background:rgba(255,255,255,.88);color:#2b176d;text-align:left;box-shadow:0 7px 15px rgba(55,33,132,.09)}.descriptionTile img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#eeeaff}.descriptionTile span{display:block;padding:8px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:750}.descriptionImageResults{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.descriptionImageResults img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:2px solid transparent;border-radius:12px;background:#eeeaff}.descriptionImageResults img.selected{border-color:#6342dc}.descriptionPracticeImage{display:block;width:100%;max-height:48vh;min-height:210px;object-fit:cover;border-radius:20px;background:#eeeaff;box-shadow:0 10px 22px rgba(55,33,132,.13)}.descriptionPrompt{margin:11px 0 7px;color:#2a176e;font-size:14px;font-weight:800}.descriptionHelper{margin:0 0 10px;color:#70628f;font-size:12px;line-height:1.4}.descriptionEmpty{grid-column:1/-1}.descriptionUpload{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin:0;border-radius:14px;background:rgba(255,255,255,.8);color:#5638c5;font-size:12px;font-weight:750}.descriptionUpload input{display:none}.descriptionActionRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.descriptionActionRow button{min-height:43px;margin:0;font-size:12px}.descriptionListRow{position:relative;margin-bottom:10px}.descriptionListRow .flashFolderCard{margin-bottom:0;padding-right:100px}.descriptionListRow .folderGlyph{overflow:hidden;padding:0}.descriptionListRow .folderGlyph img{width:100%;height:100%;object-fit:cover}.descriptionTools{position:absolute;top:50%;right:10px;display:flex;gap:5px;transform:translateY(-50%)}.descriptionTools button{width:35px;height:35px;margin:0;padding:8px;border-radius:11px;box-shadow:none}.descriptionTools svg{width:18px;height:18px}.descriptionEdit{background:#f3efff;border:1px solid #ddd3ff;color:#6544cf}.descriptionDelete{background:#fff1f4;border:1px solid #f6d4de;color:#cf4e65}
+</style>
 </head>
 <body>
 
@@ -791,6 +796,10 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
       <div class="bigTile" onclick="openNotesFolders()">
         <svg viewBox="0 0 24 24" fill="none" class="tileIcon"><path d="M5 4H15L19 8V20H5V4Z" stroke="#2d1f80" stroke-width="2" stroke-linejoin="round"/><path d="M15 4V8H19M8 12H16M8 16H14" stroke="#2d1f80" stroke-width="2" stroke-linecap="round"/></svg>
         <span>NOTES</span>
+      </div>
+      <div class="bigTile" onclick="openDescriptions()">
+        <svg viewBox="0 0 24 24" fill="none" class="tileIcon"><path d="M4 5.5H20V18.5H4V5.5Z" stroke="#2d1f80" stroke-width="2" stroke-linejoin="round"/><circle cx="8.5" cy="9.5" r="1.5" stroke="#2d1f80" stroke-width="2"/><path d="M5 17L10.5 11.5L14 15L16.5 12.5L19 15.5" stroke="#2d1f80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>DESCRIPTION</span>
       </div>
     </div>
     <button class="homeSettings" onclick="openSettings()">⚙ Settings, import & export</button>
@@ -933,6 +942,36 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
     <p class="galleryHint">Swipe left or right to browse this notebook.</p>
   </div>
 
+  <div id="descriptions" class="view">
+    <div class="viewHeading">
+      <div>
+        <p class="eyebrow">DESCRIPTION</p>
+        <h3>Describe what you see</h3>
+        <p class="viewHint">Use an image prompt, a found visual or your own photo — then practise describing it in English.</p>
+      </div>
+    </div>
+    <div id="descriptionsList"></div>
+    <button class="primary" onclick="goToAddDescription()">＋ New visual</button>
+  </div>
+
+  <div id="addDescription" class="view">
+    <h3 id="descriptionFormTitle">New visual</h3>
+    <input id="descriptionPromptInput" placeholder="Word or sentence e.g. busy train station" />
+    <div class="descriptionActionRow"><button class="secondary" onclick="searchDescriptionImages()">Find image</button><label class="descriptionUpload">📷 Add your photo<input id="descriptionImageUpload" type="file" accept="image/*" /></label></div>
+    <p class="descriptionHelper">Search works online. You can also use any photo from your device.</p>
+    <div id="descriptionImageResults" class="descriptionImageResults"></div>
+    <textarea id="descriptionTextInput" class="flashcardField" rows="4" placeholder="Describe what you can see in English (optional)"></textarea>
+    <button class="primary" onclick="saveDescription()">Save visual</button>
+  </div>
+
+  <div id="descriptionPractice" class="view">
+    <img id="descriptionPracticeImage" class="descriptionPracticeImage" alt="Description practice visual" onclick="openDescriptionFullscreen()" />
+    <p id="descriptionPracticePrompt" class="descriptionPrompt"></p>
+    <p class="descriptionHelper">Describe the image in English. You can save and improve your answer whenever you want.</p>
+    <textarea id="descriptionPracticeText" class="flashcardField" rows="5" placeholder="What can you see?"></textarea>
+    <button class="primary" onclick="saveDescriptionPractice()">Save description</button>
+  </div>
+
   <div id="grammarList" class="view">
     <h3>Grammar</h3>
     <div id="grammarItems"></div>
@@ -999,6 +1038,7 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
     <div class="settingsCard"><b>Questions</b><span>Question folders and answers</span><div><button class="secondary" onclick="exportQuestions()">Export</button><button class="secondary" onclick="document.getElementById('importQuestions').click()">Import</button></div></div>
     <div class="settingsCard"><b>Grammar</b><span>Grammar topics and exercises</span><div><button class="secondary" onclick="exportGrammar()">Export</button><button class="secondary" onclick="document.getElementById('importGrammar').click()">Import</button></div></div>
     <div class="settingsCard"><b>Notes</b><span>Notebook folders, titles, descriptions and photo notes</span><div><button class="secondary" onclick="exportNotes()">Export</button><button class="secondary" onclick="document.getElementById('importNotes').click()">Import</button></div></div>
+    <div class="settingsCard"><b>Description</b><span>Visual prompts, photos and your English descriptions</span><div><button class="secondary" onclick="exportDescriptions()">Export</button><button class="secondary" onclick="document.getElementById('importDescriptions').click()">Import</button></div></div>
   </div>
 
   <!-- ADD FLASHCARD -->
@@ -1029,6 +1069,8 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
   <button type="button" onclick="closeNoteFullscreen()" aria-label="Close full screen">×</button>
   <p class="noteFullscreenHint">Tap anywhere to close</p>
 </div>
+
+<div id="successToast" class="successToast" role="status" aria-live="polite"><span class="successMark">✓</span><span id="successToastText">Saved</span></div>
 
 <!-- ===== MODALS ===== -->
 <div id="modal" class="modal-backdrop">
@@ -1109,6 +1151,7 @@ h3{color:#28166d;font-size:21px;letter-spacing:-.3px}.listItem{padding:13px;bord
 <input type="file" id="importQuestions" accept=".json" style="display:none" />
 <input type="file" id="importGrammar" accept=".json" style="display:none" />
 <input type="file" id="importNotes" accept=".json" style="display:none" />
+<input type="file" id="importDescriptions" accept=".json" style="display:none" />
 
 <script>
 /* ======================================================
@@ -1156,7 +1199,7 @@ let editingIndex = null;
 /* ======================================================
    INDEXEDDB INIT
 ====================================================== */
-const dbRequest = indexedDB.open("FlashcardsDB", 8);
+const dbRequest = indexedDB.open("FlashcardsDB", 9);
 
 dbRequest.onupgradeneeded = function(event) {
   db = event.target.result;
@@ -1184,6 +1227,9 @@ dbRequest.onupgradeneeded = function(event) {
   }
   if (!db.objectStoreNames.contains("notes")) {
     db.createObjectStore("notes", { keyPath: "id", autoIncrement: true });
+  }
+  if (!db.objectStoreNames.contains("descriptions")) {
+    db.createObjectStore("descriptions", { keyPath: "id", autoIncrement: true });
   }
 };
 
@@ -1222,6 +1268,7 @@ const viewLevels = {
   flashcardFolders: 1,
   grammarFolders: 1,
   notesFolders: 1,
+  descriptions: 1,
   questions: 1,
   grammarStudy: 1,
   list: 2,
@@ -1233,6 +1280,8 @@ const viewLevels = {
   grammarList: 2,
   addGrammar: 2,
   notesList: 2,
+  addDescription: 2,
+  descriptionPractice: 2,
   addNote: 3,
   noteGallery: 3
 };
@@ -1354,7 +1403,7 @@ function setView(view, saveHistory = true) {
     btnSrs.style.display = "none";
   }
 
-  if (["flashcardFolders", "questions", "grammarFolders", "notesFolders", "settings"].includes(view)) {
+  if (["flashcardFolders", "questions", "grammarFolders", "notesFolders", "descriptions", "settings"].includes(view)) {
     btnBack.style.display = "none";
     top.classList.add("homeOnly");
   }
@@ -1422,8 +1471,27 @@ function setView(view, saveHistory = true) {
     btnHome.onclick = goHome;
   }
 
+  // --- DESCRIPTION PRACTICE ---
+  if (["addDescription", "descriptionPractice"].includes(view)) {
+    top.style.display = "flex";
+    btnHome.style.display = "flex";
+    btnBack.style.display = "flex";
+    btnList.style.display = "flex";
+    btnAdd.style.display = "flex";
+    btnHome.onclick = goHome;
+    btnBack.onclick = goBack;
+    btnList.onclick = openDescriptions;
+    btnAdd.onclick = goToAddDescription;
+  }
+
+  if (view === "descriptions") {
+    top.style.display = "flex";
+    btnHome.style.display = "flex";
+    btnHome.onclick = goHome;
+  }
+
   // Root folder views always expose only the compact Home action.
-  if (["flashcardFolders", "questions", "grammarFolders", "notesFolders", "settings"].includes(view)) {
+  if (["flashcardFolders", "questions", "grammarFolders", "notesFolders", "descriptions", "settings"].includes(view)) {
     btnBack.style.display = "none";
     top.classList.add("homeOnly");
   }
@@ -1941,14 +2009,20 @@ function renderGrammarCard() {
     { label: "💬 Examples", value: g.examples },
     { label: "✏️ Practice", value: g.practice },
     { label: "⚠ Mistakes", value: g.mistakes }
-  ];
+  ].filter(step => String(step.value || "").trim());
   if (grammarStep === 0) {
     el.innerHTML = `<h2>${escapeHtml(g.title)}</h2><p style="opacity:0.5">Tap to start</p>`;
     updateGrammarStats();
     return;
   }
+  if (grammarStep > steps.length) {
+    grammarStep = 0;
+    grammarIndex = (grammarIndex + 1) % grammarCards.length;
+    renderGrammarCard();
+    return;
+  }
   const step = steps[grammarStep - 1];
-  el.innerHTML = `<div style="text-align:left;font-size:16px"><b>${step.label}</b><br><br>${escapeHtml(step.value || "") || "<i>No data</i>"}</div>`;
+  el.innerHTML = `<div style="text-align:left;font-size:16px"><b>${step.label}</b><br><br>${escapeHtml(step.value)}</div>`;
   updateGrammarStats();
 }
 
@@ -2214,7 +2288,9 @@ function handleGesture() {
     if (inQuestion) { questionAnswerVisible = !questionAnswerVisible; renderQuestionCard(); }
     if (inGrammar) {
       grammarStep++;
-      if (grammarStep > 6) { grammarStep = 0; grammarIndex = (grammarIndex + 1) % grammarCards.length; }
+      const grammar = grammarCards[grammarIndex];
+      const filledSteps = grammar ? [grammar.explanation, grammar.structure, grammar.usage, grammar.examples, grammar.practice, grammar.mistakes].filter(value => String(value || "").trim()).length : 0;
+      if (grammarStep > filledSteps) { grammarStep = 0; grammarIndex = (grammarIndex + 1) % grammarCards.length; }
       renderGrammarCard();
     }
     return;
@@ -2245,6 +2321,17 @@ function showPopup(text) {
   popup.classList.add("show");
 }
 function closePopup() { document.getElementById("popup")?.classList.remove("show"); }
+
+let successToastTimer;
+function showSuccess(text = "Saved") {
+  const toast = document.getElementById("successToast");
+  const label = document.getElementById("successToastText");
+  if (!toast || !label) return;
+  clearTimeout(successToastTimer);
+  label.textContent = text;
+  toast.classList.add("show");
+  successToastTimer = setTimeout(() => toast.classList.remove("show"), 550);
+}
 
 function showConfirm(text, callback) {
   document.getElementById("confirmText").innerText = text;
@@ -2668,8 +2755,7 @@ function openFlashcardFolders() {
 function openFlashcardFolder(id) {
   activeFlashcardFolderId = id;
   loadCardsFromDB(() => {
-    setView("list");
-    renderList();
+    startFolderStudy("ALL");
   });
 }
 
@@ -2720,7 +2806,7 @@ function addCard() {
     document.getElementById("imageResults").innerHTML = "";
     uploadedImage = selectedImage = recordedAudioBase64 = null;
     unsplashImages = [];
-    loadCardsFromDB(() => { renderList(); renderFlashcardFolders(); showPopup("Flashcard added to " + activeFolderName()); });
+    loadCardsFromDB(() => { renderList(); renderFlashcardFolders(); showSuccess("Flashcard saved"); });
   };
 }
 
@@ -3580,6 +3666,245 @@ function importNotes(file) {
 document.getElementById("importNotes").addEventListener("change", event => {
   const file = event.target.files[0];
   if (file) importNotes(file);
+  event.target.value = "";
+});
+</script>
+<script>
+/* ======================================================
+   DESCRIPTION PRACTICE
+   Images are either selected from an online visual search or uploaded by
+   the learner. All saved practice items remain in this browser's IndexedDB.
+====================================================== */
+let descriptions = [];
+let activeDescriptionId = null;
+let selectedDescriptionImage = null;
+let descriptionImageCandidates = [];
+let editingDescriptionId = null;
+let editingDescriptionOriginal = null;
+
+const descriptionEditIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16.5V20H7.5L18.4 9.1L14.9 5.6L4 16.5ZM13.9 6.6L17.4 10.1M15.8 4.7L17.3 3.2C18.1 2.4 19.4 2.4 20.2 3.2L20.8 3.8C21.6 4.6 21.6 5.9 20.8 6.7L19.3 8.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const descriptionTrashIcon = `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7H20M9 7V4H15V7M7 7L8 20H16L17 7M10 11V17M14 11V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function loadDescriptions(callback) {
+  if (!db) return;
+  const request = db.transaction("descriptions", "readonly").objectStore("descriptions").getAll();
+  request.onsuccess = () => {
+    descriptions = (request.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (typeof callback === "function") callback(descriptions);
+  };
+}
+
+function openDescriptions() {
+  activeDescriptionId = null;
+  loadDescriptions(() => {
+    setView("descriptions");
+    renderDescriptions();
+  });
+}
+
+function renderDescriptions() {
+  const list = document.getElementById("descriptionsList");
+  if (!list) return;
+  list.innerHTML = descriptions.length ? descriptions.map(item => `
+    <div class="descriptionListRow">
+      <button class="flashFolderCard" onclick="openDescriptionPractice(${item.id})">
+        <span class="folderGlyph"><img src="${item.image}" alt=""></span>
+        <span><b>${escapeHtml(item.prompt)}</b><small>${item.description ? "Description saved" : "Ready to describe"}</small></span>
+        <span class="folderChevron">›</span>
+      </button>
+      <span class="descriptionTools">
+        <button class="descriptionEdit" onclick="event.stopPropagation();editDescription(${item.id})" aria-label="Edit visual">${descriptionEditIcon}</button>
+        <button class="descriptionDelete" onclick="event.stopPropagation();deleteDescription(${item.id})" aria-label="Delete visual">${descriptionTrashIcon}</button>
+      </span>
+    </div>`).join("") : `<div class="folderEmpty">Create a visual from a word, a sentence or your own photo, then describe it in English.</div>`;
+}
+
+function goToAddDescription() {
+  selectedDescriptionImage = null;
+  descriptionImageCandidates = [];
+  editingDescriptionId = null;
+  editingDescriptionOriginal = null;
+  document.getElementById("descriptionFormTitle").textContent = "New visual";
+  document.getElementById("descriptionPromptInput").value = "";
+  document.getElementById("descriptionTextInput").value = "";
+  document.getElementById("descriptionImageUpload").value = "";
+  renderDescriptionImageChoices();
+  setView("addDescription");
+}
+
+function renderDescriptionImageChoices() {
+  const container = document.getElementById("descriptionImageResults");
+  if (!container) return;
+  const images = selectedDescriptionImage && !descriptionImageCandidates.includes(selectedDescriptionImage)
+    ? [selectedDescriptionImage, ...descriptionImageCandidates]
+    : descriptionImageCandidates;
+  container.innerHTML = images.map((image, index) => `<img src="${image}" data-image-index="${index}" class="${image === selectedDescriptionImage ? "selected" : ""}" alt="Image option">`).join("");
+  container.querySelectorAll("img").forEach(image => image.addEventListener("click", () => {
+    selectedDescriptionImage = images[Number(image.dataset.imageIndex)];
+    renderDescriptionImageChoices();
+  }));
+}
+
+async function searchDescriptionImages() {
+  const prompt = document.getElementById("descriptionPromptInput").value.trim();
+  if (!prompt) { showPopup("Enter a word or sentence first."); return; }
+  const button = document.querySelector("#addDescription .descriptionActionRow .secondary");
+  button.disabled = true;
+  button.textContent = "Searching…";
+  try {
+    const url = "https://api.unsplash.com/search/photos?query=" + encodeURIComponent(prompt) + "&per_page=6&orientation=landscape&client_id=OEb7Rnzbk16GOQ4M4z3089WGIquXpS8PvWoQH4zpY8w";
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Image search failed");
+    const data = await response.json();
+    descriptionImageCandidates = (data.results || []).map(result => result.urls && (result.urls.regular || result.urls.small)).filter(Boolean);
+    if (!descriptionImageCandidates.length) showPopup("No image found. Try another phrase or add your own photo.");
+    else {
+      selectedDescriptionImage = descriptionImageCandidates[0];
+      renderDescriptionImageChoices();
+    }
+  } catch (error) {
+    console.error("Description image search error:", error);
+    showPopup("Image search needs an internet connection. You can still add your own photo.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Find image";
+  }
+}
+
+document.getElementById("descriptionImageUpload").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    selectedDescriptionImage = await compressImage(file);
+    renderDescriptionImageChoices();
+  } catch (error) {
+    console.error("Description upload error:", error);
+    showPopup("This photo could not be added.");
+  }
+});
+
+function saveDescription() {
+  const prompt = document.getElementById("descriptionPromptInput").value.trim();
+  const description = document.getElementById("descriptionTextInput").value.trim();
+  const image = selectedDescriptionImage || (editingDescriptionOriginal && editingDescriptionOriginal.image);
+  if (!prompt) { showPopup("Enter a word or sentence."); return; }
+  if (!image) { showPopup("Find an image or add your own photo."); return; }
+  const transaction = db.transaction("descriptions", "readwrite");
+  const store = transaction.objectStore("descriptions");
+  if (editingDescriptionId) store.put({ id: editingDescriptionId, prompt, description, image, createdAt: editingDescriptionOriginal.createdAt || Date.now() });
+  else store.add({ prompt, description, image, createdAt: Date.now() });
+  transaction.oncomplete = () => {
+    const resultText = editingDescriptionId ? "Visual updated" : "Visual saved";
+    editingDescriptionId = null;
+    editingDescriptionOriginal = null;
+    loadDescriptions(() => {
+      setView("descriptions", false);
+      renderDescriptions();
+      showSuccess(resultText);
+    });
+  };
+  transaction.onerror = () => showPopup("Could not save this visual.");
+}
+
+function openDescriptionPractice(id) {
+  activeDescriptionId = id;
+  const item = descriptions.find(entry => entry.id === id);
+  if (!item) return;
+  document.getElementById("descriptionPracticeImage").src = item.image;
+  document.getElementById("descriptionPracticeImage").alt = item.prompt;
+  document.getElementById("descriptionPracticePrompt").textContent = item.prompt;
+  document.getElementById("descriptionPracticeText").value = item.description || "";
+  setView("descriptionPractice");
+}
+
+function saveDescriptionPractice() {
+  const item = descriptions.find(entry => entry.id === activeDescriptionId);
+  if (!item) return;
+  const description = document.getElementById("descriptionPracticeText").value.trim();
+  const transaction = db.transaction("descriptions", "readwrite");
+  transaction.objectStore("descriptions").put({ ...item, description });
+  transaction.oncomplete = () => {
+    item.description = description;
+    showSuccess("Description saved");
+  };
+}
+
+function editDescription(id) {
+  const item = descriptions.find(entry => entry.id === id);
+  if (!item) return;
+  editingDescriptionId = item.id;
+  editingDescriptionOriginal = item;
+  selectedDescriptionImage = item.image;
+  descriptionImageCandidates = [];
+  document.getElementById("descriptionFormTitle").textContent = "Edit visual";
+  document.getElementById("descriptionPromptInput").value = item.prompt || "";
+  document.getElementById("descriptionTextInput").value = item.description || "";
+  document.getElementById("descriptionImageUpload").value = "";
+  renderDescriptionImageChoices();
+  setView("addDescription");
+}
+
+function deleteDescription(id) {
+  const item = descriptions.find(entry => entry.id === id);
+  if (!item) return;
+  showConfirm(`Delete “${item.prompt}”?`, () => {
+    const transaction = db.transaction("descriptions", "readwrite");
+    transaction.objectStore("descriptions").delete(id);
+    transaction.oncomplete = () => loadDescriptions(() => {
+      renderDescriptions();
+      showSuccess("Visual deleted");
+    });
+  });
+}
+
+function openImageFullscreen(image, alt = "Image") {
+  const fullscreen = document.getElementById("noteFullscreen");
+  const fullscreenImage = document.getElementById("noteFullscreenImage");
+  fullscreenImage.src = image;
+  fullscreenImage.alt = alt;
+  fullscreen.classList.add("show");
+  fullscreen.setAttribute("aria-hidden", "false");
+}
+
+function openDescriptionFullscreen() {
+  const item = descriptions.find(entry => entry.id === activeDescriptionId);
+  if (item) openImageFullscreen(item.image, item.prompt);
+}
+
+function exportDescriptions() {
+  loadDescriptions(items => {
+    const blob = new Blob([JSON.stringify({ type: "fishki-description", version: 1, exportedAt: new Date().toISOString(), items })], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `fishki-description-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+}
+
+function importDescriptions(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = event => {
+    let data;
+    try { data = JSON.parse(event.target.result); } catch { showPopup("This is not a valid Description backup."); return; }
+    const items = Array.isArray(data) ? data : data.items;
+    if (!Array.isArray(items)) { showPopup("Choose a Description backup exported from Fishki."); return; }
+    const accepted = items.filter(item => item && typeof item.prompt === "string" && typeof item.image === "string" && /^(data:image\/|https:\/\/)/.test(item.image));
+    const transaction = db.transaction("descriptions", "readwrite");
+    const store = transaction.objectStore("descriptions");
+    accepted.forEach(item => store.add({ prompt: item.prompt, description: typeof item.description === "string" ? item.description : "", image: item.image, createdAt: Number(item.createdAt) || Date.now() }));
+    transaction.oncomplete = () => loadDescriptions(() => {
+      renderDescriptions();
+      showSuccess(`Imported ${accepted.length} visual${accepted.length === 1 ? "" : "s"}`);
+    });
+  };
+  reader.readAsText(file);
+}
+
+document.getElementById("importDescriptions").addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (file) importDescriptions(file);
   event.target.value = "";
 });
 </script>
