@@ -1,4 +1,4 @@
-const CACHE_NAME = "fiszki-v2";
+const CACHE_NAME = "fiszki-v3";
 
 self.addEventListener("install", event => {
 event.waitUntil(
@@ -6,7 +6,9 @@ caches.open(CACHE_NAME).then(cache => {
 return cache.addAll([
 "./",
 "./index.html",
-"./manifest.json"
+"./manifest.json?v=fish-1",
+"./icon-192.png?v=fish-1",
+"./icon-512.png?v=fish-1"
 ]);
 })
 );
