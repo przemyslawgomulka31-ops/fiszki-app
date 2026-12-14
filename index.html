@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-splash>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fishki">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#8973e4">
+<meta name="theme-color" content="#927bed">
 <meta name="referrer" content="no-referrer">
 <title>Fishki</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235b3ac7'/%3E%3Cpath d='M7 32Q24 9 42 27L56 17L52 32L56 47L42 37Q24 55 7 32' fill='%23bcf4ea'/%3E%3Ccircle cx='21' cy='30' r='3' fill='%233d2496'/%3E%3C/svg%3E">
@@ -64,7 +64,11 @@ dialog img{max-width:100%;max-height:70dvh;object-fit:contain;margin:auto}
 /* Classic · pearl & iris */
 :root{--ink:#221c50;--sub:#59547d;--paper:#fff;--line:#e6e3f6;--accent:#573bc9;--hint:#eeeafe;--bg:#f4f2ff;--glass:linear-gradient(112deg,#fffffffa,#faf9ffed 54%,#f2efffe3);--edge:#fffffff5;--violet:linear-gradient(125deg,#4c32c4,#724eeb 65%,#8261f0);--shadow:inset 0 1px 0 #ffffffd9,0 2px 3px #24136b06,0 9px 23px -9px #43309130}
 :root[data-theme=dark]{--glass:linear-gradient(120deg,#302c50ed,#211e39f5);--edge:#ffffff26;--shadow:0 10px 24px #1004281f;--violet:linear-gradient(125deg,#5434cc,#724eeb)}
-html{background:var(--bg)}
+html{background:var(--bg);--splash-edge:#927bed}
+html[data-splash],html[data-splash] body{background-color:var(--splash-edge)}
+html[data-splash] body::before,html[data-splash] body::after{display:none}
+html[data-splash] main{color:white;padding:0}
+html[data-splash] main p{color:white;text-align:center;padding-top:calc(40vh + var(--top))}
 body{background:transparent;isolation:isolate}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
 radial-gradient(ellipse 96% 33% at 117% 82%,transparent 93%,#fff5 99.65%,#ffffffa6 99.9%,transparent 100.3%),
@@ -77,10 +81,10 @@ radial-gradient(ellipse 60% 48% at 105% 32%,#8665ef91,transparent 90%),
 radial-gradient(ellipse 85% 50% at 0% 64%,#dfdfffac,transparent 85%),
 linear-gradient(164deg,#8174ee 0%,#b1a1f9 24%,#d6caff 53%,#f1eafe 77%,#f8f9ff 100%);z-index:-1}
 :root[data-theme=dark] body:before{background:radial-gradient(90% 60% at 97% 0,#524391,transparent),linear-gradient(160deg,#2c2459,#161529 62%,#11101f)}
-#startScreen{position:fixed;inset:0;width:100%;height:100%;z-index:10;isolation:isolate;border-radius:0;color:white;overflow:hidden;padding:0;display:grid;place-items:center;cursor:pointer;background:#5237c7}
+#startScreen{position:fixed;inset:0;width:100%;height:100%;z-index:10;isolation:isolate;border-radius:0;color:white;overflow:hidden;padding:0;display:grid;place-items:center;cursor:pointer;background:var(--splash-edge)}
 #startScreen:active{opacity:1}
-#startScreen:before{background:radial-gradient(ellipse 85% 46% at 12% 6%,#b6adff9c,transparent),radial-gradient(ellipse 86% 60% at 96% 87%,#c2b9ff75,transparent),linear-gradient(156deg,#4632b2 1%,#6246ce 40%,#7356db 72%,#967aee)}
-#startScreen:after{content:"";position:absolute;inset:-10%;background:radial-gradient(ellipse 58% 29% at 50% 44%,#e1ddff24,transparent),radial-gradient(ellipse 109% 43% at 98% 111%,transparent 85%,#ffffff12 99.7%,#ffffff43 99.94%,transparent 100.3%),radial-gradient(ellipse 107% 47% at 6% 119%,transparent 80%,#ffffff14 99.8%,#ffffff50 99.94%,transparent 100.3%);z-index:-1}
+#startScreen:before{background:linear-gradient(to bottom,transparent 76%,var(--splash-edge) 100%),radial-gradient(ellipse 85% 46% at 12% 6%,#b6adff9c,transparent),radial-gradient(ellipse 86% 60% at 96% 87%,#c2b9ff75,transparent),linear-gradient(156deg,#4632b2 1%,#6246ce 40%,#7356db 72%,#967aee)}
+#startScreen:after{-webkit-mask-image:linear-gradient(#000 77%,transparent 91%);mask-image:linear-gradient(#000 77%,transparent 91%);content:"";position:absolute;inset:-10%;background:radial-gradient(ellipse 58% 29% at 50% 44%,#e1ddff24,transparent),radial-gradient(ellipse 109% 43% at 98% 111%,transparent 85%,#ffffff12 99.7%,#ffffff43 99.94%,transparent 100.3%),radial-gradient(ellipse 107% 47% at 6% 119%,transparent 80%,#ffffff14 99.8%,#ffffff50 99.94%,transparent 100.3%);z-index:-1}
 .startContent{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
 .logoFish{width:111px;height:85px;filter:drop-shadow(0 8px 14px #27168142)}
 .startContent strong{font-size:38px;letter-spacing:-1.6px;font-weight:735;margin:18px 0 12px}
@@ -177,7 +181,8 @@ main[data-view=home]{display:grid;align-content:center;padding:calc(var(--top) +
 .bottomPlayer{position:fixed;bottom:calc(18px + var(--bottom));left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;width:min(calc(100% - 58px),354px);pointer-events:none}
 .playerBtn{pointer-events:auto;width:69px;min-height:46px;color:var(--accent);border-radius:15px}
 .playerBtn svg{width:21px;height:21px}
-main[data-view=study]{padding-bottom:calc(var(--bottom) + 105px)}
+main[data-view=study]{padding-bottom:calc(var(--bottom) + 105px);touch-action:pan-y pinch-zoom}
+main[data-view=study]:has(#study[data-act=flip]){cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ratings{gap:7px}#ratings button{min-height:54px;color:#fff;font-size:13px;padding:9px 1px;background:linear-gradient(130deg,#d14a67,#b73053);box-shadow:inset 0 1px 1px #ffffff73,0 6px 16px -6px #38267352}
 #ratings button:nth-child(2){background:linear-gradient(130deg,#ffcd77,#ffb165);color:#542d0f}
 #ratings button:nth-child(3){background:linear-gradient(130deg,#178766,#0a705b);color:white}
@@ -192,6 +197,16 @@ main[data-view=study]{padding-bottom:calc(var(--bottom) + 105px)}
 input,textarea,select{box-shadow:inset 0 2px 3px #443a9210}
 #notesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .noteThumb{padding:0;display:block;overflow:hidden;text-align:left}.noteThumb img{width:100%;aspect-ratio:1.2;object-fit:cover;display:block}.noteThumb span{display:block;padding:12px}
+/* Keep the gallery geometry independent of image size and loading time. */
+.noteStage,.noteStage:active{
+ height:42vh;height:min(42svh,440px);width:100%;padding:0;overflow:hidden;
+ background:#ffffff20;opacity:1;touch-action:pan-y pinch-zoom;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.noteStage img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.noteText{height:5rem;overflow:auto;overscroll-behavior:contain}
+.noteText p{margin-top:5px}
+.noteText p:empty{display:none}
 .settingsCard{gap:5px;padding:15px;border-radius:18px}
 .settingsCard .pair{margin-top:6px}
 .settingsCard button{font-size:14px;min-height:44px;padding:8px}
@@ -482,7 +497,9 @@ function tile(a,k,t,n='',i=k){return btn(a,`<span class="badge ${k}">${icon(i)}<
 function theme(){
  const dark=cfg.theme==='dark'||cfg.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;
  document.documentElement.dataset.theme=dark?'dark':'light';
- $('meta[name=theme-color]').content=dark?'#10101c':'#8973e4'
+ const splash=page.view==='splash';
+ document.documentElement.toggleAttribute('data-splash',splash);
+ $('meta[name=theme-color]').content=splash?'#927bed':dark?'#10101c':'#8973e4'
 }
 function leave(){
  clearTimeout(wakeTimer);stopSound();discardMic();searchRequest?.abort();draft=null;
@@ -509,7 +526,9 @@ function render(){
  clearTimeout(wakeTimer);theme();
  app.dataset.view=page.view;
  app.innerHTML=({splash:splashView,home:homeView,folders:folderView,list:listView,form:formView,study:studyView,stats:statsView,settings:settingsView,detail:detailView})[page.view]();
- if(page.view==='list')renderRows();else refreshPhotos();
+ if(page.view==='list')renderRows();
+ else if(page.view==='detail'&&page.k==='notes')openNoteGallery();
+ else refreshPhotos();
 
 }
 const available=(f='all')=>subset('cards',f).filter(x=>!x.hidden);
@@ -741,12 +760,66 @@ async function save(){
 }
 function detailView(){
  const x=records.get(page.id);
+ if(x.k==='notes')return headerFor(nameOf(page.k,page.f))+`<div class="stack" id="noteGallery">
+  ${btn('zoom','','noteStage','aria-label="Enlarge image" aria-busy="true"')}
+  <div class="noteText"><h2>${esc(titleOf(x))}</h2><p class="pre">${esc(x.caption)}</p></div>
+  <div class="between">${ib('prev','back','Previous')}<small id="noteCount" aria-live="polite">${page.ids.indexOf(x.id)+1} / ${page.ids.length}</small>${ib('next','next','Next')}</div>
+  <div class="pair">${btn('edit:'+x.id,'Edit','light')}${btn('delete:'+x.id,'Delete','warn')}</div></div>`;
  return headerFor(nameOf(page.k,page.f))+`<div class="stack">
  ${btn('zoom',photo(x,'photo'),'wide narrow','aria-label="Enlarge image"')}
  <h2>${esc(titleOf(x))}</h2>
- ${x.k==='notes'?`<p class="pre">${esc(x.caption)}</p>`:`<label>Describe the image in English<textarea id="practice" lang="en" rows="5">${esc(x.description)}</textarea></label>${btn('savePractice','Save description','primary')}`}
+ <label>Describe the image in English<textarea id="practice" lang="en" rows="5">${esc(x.description)}</textarea></label>${btn('savePractice','Save description','primary')}
  <div class="between">${ib('prev','back','Previous')}<small>${page.ids.indexOf(x.id)+1} / ${page.ids.length}</small>${ib('next','next','Next')}</div>
  <div class="pair">${btn('edit:'+x.id,'Edit','light')}${btn('delete:'+x.id,'Delete','warn')}</div></div>`
+}
+
+// Scope the cache to this visit, so leaving or editing releases the decoded photos.
+function openNoteGallery(){
+ photoObserver?.disconnect();
+ const gallery=$('#noteGallery'),stage=gallery.querySelector('.noteStage');
+ const ids=page.ids,cache=new Map();
+ let pending=ids.indexOf(page.id),generation=0;
+ const wrap=i=>(i+ids.length)%ids.length;
+ function load(index){
+  if(!cache.has(index)){
+   const task=(async()=>{
+    const id=ids[index],m=await getMedia(id);
+    if(!m.image)throw Error('Missing photo');
+    const img=new Image();
+    img.draggable=false;img.alt=titleOf(records.get(id));img.src=m.image;
+    await img.decode();
+    return img
+   })().catch(()=>null);
+   cache.set(index,task)
+  }
+  return cache.get(index)
+ }
+ async function show(index){
+  pending=index;
+  const token=++generation;
+  stage.setAttribute('aria-busy','true');
+  const img=await load(index);
+  if(token!==generation||!gallery.isConnected)return;
+  const id=ids[index],x=records.get(id);
+  page.id=id;
+  if(img)stage.replaceChildren(img);
+  else{stage.textContent='Photo unavailable';cache.delete(index)}
+  stage.setAttribute('aria-busy','false');
+  gallery.querySelector('h2').textContent=titleOf(x);
+  gallery.querySelector('p').textContent=x.caption||'';
+  gallery.querySelector('.noteText').scrollTop=0;
+  gallery.querySelector('#noteCount').textContent=(index+1)+' / '+ids.length;
+  gallery.querySelector('[data-act^="edit:"]').dataset.act='edit:'+id;
+  gallery.querySelector('[data-act^="delete:"]').dataset.act='delete:'+id;
+  const near=new Set([index,wrap(index-1),wrap(index+1)]);
+  for(const key of cache.keys())if(!near.has(key))cache.delete(key);
+  for(const i of near)if(i!==index)load(i)
+ }
+ function select(index){
+  gallery.photoReady=show(index).catch(fail)
+ }
+ gallery.changePhoto=dir=>{if(ids.length>1)select(wrap(pending+dir))};
+ select(pending)
 }
 
 // Ten sam algorytm obsługuje podgląd interwału i zapis oceny.
@@ -855,6 +928,7 @@ function flip(){
 }
 function move(dir){
  if(page.view==='detail'){
+  if(page.k==='notes'){$('#noteGallery').changePhoto(dir);return}
   const ids=page.ids;page.id=ids[(ids.indexOf(page.id)+ids.length+dir)%ids.length];render();return
  }
  const s=session;
@@ -967,7 +1041,13 @@ async function rollback(){
 }
 function dirty(){return draft?.dirty||page.view==='detail'&&page.k==='descriptions'&&$('#practice')?.value!==records.get(page.id)?.description}
 async function action(key){
- const [a,v]=key.split(':'),k=page.k;
+ const [a,param]=key.split(':'),k=page.k;
+ const gallery=$('#noteGallery');
+ if(gallery&&['edit','delete','zoom'].includes(a)){
+  await gallery.photoReady;
+  if(!gallery.isConnected||gallery.querySelector('.noteStage').getAttribute('aria-busy')==='true')return
+ }
+ const v=gallery&&['edit','delete'].includes(a)?page.id:param;
  if((dirty()||mic)&&['back','home','next','prev','toList','edit','modes','new','study','stats'].includes(a)&&!await confirmAction('Leave this screen?','Unsaved changes or recordings will be lost.','Leave'))return;
  switch(a){
   case 'home':return root(a);
@@ -1023,7 +1103,11 @@ async function run(task){
  busy=true;try{await task()}catch(e){fail(e)}finally{busy=false}
 }
 document.addEventListener('click',e=>{
- const target=e.target.closest('button[data-act]');if(!target)return;
+ const target=e.target.closest('button[data-act]');
+ if(!target){
+  if(Date.now()>=suppressClick&&studySurface(e.target)&&$('#study[data-act=flip]')&&!window.getSelection()?.toString())run(flip);
+  return
+ }
  if(target.dataset.act!=='dialog')$('#toast').hidden=true;
  if(target.dataset.act==='dialog'){dialog.close(target.value);return}
  if((target.id==='study'||target.dataset.act==='zoom')&&Date.now()<suppressClick&&e.detail!==0)return;
@@ -1059,20 +1143,50 @@ document.addEventListener('keydown',e=>{
  if(e.key===' '&&session?.id&&$('#study')?.tagName==='BUTTON'){e.preventDefault();run(flip)}
 });
 function backIfSafe(){return action('back')}
+// Use the whole study surface, including the empty space below the card.
+function studySurface(target){
+ return page.view==='study'&&session?.id&&!dialog.open&&!busy&&session.mode!=='quiz'
+  &&!target.closest('button:not(#study),a,input,textarea,select,label,form,dialog,[contenteditable],[role=button]')
+  &&(session.mode!=='write'||target.closest('#study'))
+}
 let gesture=null,suppressClick=0;
-app.addEventListener('touchstart',e=>{
+document.addEventListener('touchstart',e=>{
  gesture=null;
- if(e.touches.length!==1||!e.target.closest('#study,[data-act=zoom]')||e.target.closest('input,textarea'))return;
- const p=e.touches[0];if(p.clientX<22||p.clientX>innerWidth-22)return;
- gesture={x:p.clientX,y:p.clientY}
+ if(e.touches.length!==1||dialog.open||busy)return;
+ const photo=page.view==='detail'&&e.target.closest('[data-act=zoom]');
+ if(!photo&&!studySurface(e.target))return;
+ suppressClick=0;
+ const p=e.touches[0];
+ gesture={x:p.clientX,y:p.clientY,id:p.identifier,card:photo||$('#study'),photo,
+  top:scrollY,start:Date.now(),moved:false,vertical:false}
 },{passive:true});
-app.addEventListener('touchcancel',()=>gesture=null);
-app.addEventListener('touchend',e=>{
+function trackTouch(g,p){
+ const x=Math.abs(p.clientX-g.x),y=Math.abs(p.clientY-g.y);
+ if(Math.max(x,y)>12)g.moved=true;
+ if(y>12&&y>x)g.vertical=true
+}
+document.addEventListener('touchmove',e=>{
  if(!gesture)return;
- const p=e.changedTouches[0],dx=p.clientX-gesture.x,dy=p.clientY-gesture.y;gesture=null;
- if(Math.max(Math.abs(dx),Math.abs(dy))>12)suppressClick=Date.now()+350;
- if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.6)run(()=>action(dx<0?'next':'prev'))
+ if(e.touches.length!==1){gesture=null;return}
+ trackTouch(gesture,e.touches[0])
 },{passive:true});
+document.addEventListener('touchcancel',()=>gesture=null,{passive:true});
+document.addEventListener('touchend',e=>{
+ const g=gesture;gesture=null;
+ if(!g||e.touches.length||dialog.open||busy||!g.card?.isConnected)return;
+ const p=e.changedTouches[0];if(!p||p.identifier!==g.id)return;
+ trackTouch(g,p);
+ const dx=p.clientX-g.x,dy=p.clientY-g.y;
+ if(g.photo&&!g.moved)return; // A tap on a photo still opens the gallery.
+ suppressClick=Date.now()+350;
+ if(g.vertical||Math.abs(scrollY-g.top)>4||window.getSelection()?.toString())return;
+ const swipe=Math.abs(dx)>=(g.photo?64:34)&&Math.abs(dx)>Math.abs(dy)*1.35;
+ const tap=!g.moved&&Date.now()-g.start<550&&g.card.dataset.act==='flip';
+ if(!swipe&&!tap)return;
+ // Avoid a second, synthesized click on the newly displayed card.
+ if(e.cancelable)e.preventDefault();
+ run(()=>action(tap?'flip':dx<0?'next':'prev'))
+},{passive:false});
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){stopMic();stopSound();if(session)session.start=Date.now()}
  else{if(session)session.start=Date.now();resume()}
@@ -1089,6 +1203,7 @@ async function init(){
   if(!await hydrate())await migrate();
   render()
  }catch(e){
+  document.documentElement.removeAttribute('data-splash');
   console.error(e);app.innerHTML=`<div class="box stack"><h2>Could not open your library</h2><p>Check free storage and site permissions. Your previous library is unchanged.</p>${btn('retry','Try again','primary')}${cfg&&!cfg.rev?btn('blank','Open without copying'):''}</div>`
  }
 }
